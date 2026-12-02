@@ -27,11 +27,13 @@
 
 # 2. Данные
 
-Схема базы данных включает **7 таблиц**:
+Схема базы данных включает **8 таблиц**:
 
-- основные: users, folders, notes, note_versions;
+- основные: users, folders, notes, note_versions, sessions;
 - справочник: tags;
 - связующие: note_collaborators, note_tags.
+
+> `sessions` — серверные сессии cookie-аутентификации (хранится SHA-256 хеш токена), не входит в предметную схему из 7 сущностей, но необходима для входа.
 
 ## 2.1. Связи
 
@@ -266,6 +268,7 @@
 | DELETE | /api/notes/{id} | Удаление заметки | Автор |
 | GET | /api/notes/{id}/versions | Список прошлых версий заметки | Автор, Приглашённый пользователь |
 | POST | /api/notes/{id}/versions/{ver}/restore | Откат заметки к выбранной версии | Автор |
+| GET | /api/notes/{id}/collaborators | Список приглашённых пользователей заметки | Автор, Приглашённый пользователь, Модератор (если не private) |
 | POST | /api/notes/{id}/collaborators | Добавление приглашённого пользователя (nickname, permission) и перевод в shared | Автор |
 | DELETE | /api/notes/{id}/collaborators/{userId} | Удаление приглашённого пользователя из доступа | Автор |
 | POST | /api/notes/{id}/make-private | Отзыв доступа у всех участников и перевод заметки в private | Автор |
