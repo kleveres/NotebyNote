@@ -1,0 +1,43 @@
+<!-- DTD для технической спецификации NoteByNote (tech-spec.xml) -->
+
+<!ELEMENT techspec (meta, section+)>
+<!ATTLIST techspec version CDATA #FIXED "1.0">
+
+<!ELEMENT meta (name, title, version, date?)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT version (#PCDATA)>
+<!ELEMENT date (#PCDATA)>
+
+<!ELEMENT section (title, (paragraph | list | table | subsection | code | note)*)>
+<!ATTLIST section id CDATA #REQUIRED>
+
+<!ELEMENT subsection (title, (paragraph | list | table | code | note)*)>
+<!ATTLIST subsection id CDATA #IMPLIED>
+
+<!ELEMENT paragraph (#PCDATA | strong | code | em)*>
+<!ELEMENT strong (#PCDATA)>
+<!ELEMENT em (#PCDATA)>
+<!ELEMENT code (#PCDATA)>
+
+<!ELEMENT list (item+)>
+<!ELEMENT item (#PCDATA | strong | code | em)*>
+
+<!ELEMENT note (#PCDATA | strong | code | em)*>
+
+<!-- Таблицы: поля БД, переходы статусов, транзакции, роли, API, MCP -->
+<!ELEMENT table (caption?, header, row+)>
+<!ATTLIST table id CDATA #IMPLIED
+               kind (fields|transitions|transactions|roles|api|mcp) #IMPLIED>
+<!ELEMENT caption (#PCDATA)>
+<!ELEMENT header (col+)>
+<!ELEMENT col (#PCDATA)>
+<!ELEMENT row (cell+)>
+<!ELEMENT cell (#PCDATA | strong | code | em)*>
+
+<!-- Технологии -->
+<!ELEMENT techstack (category+)>
+<!ELEMENT category (title, list)>
+
+<!-- Раздел с описанием инструмента MCP -->
+<!ELEMENT mcp-tool (title, paragraph)>
