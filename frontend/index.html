@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteByNote</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo"><svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.6358 3.90949C15.2888 3.47412 15.6153 3.25643 15.9711 3.29166C16.3269 3.32689 16.6044 3.60439 17.1594 4.15938L19.8406 6.84062C20.3956 7.39561 20.6731 7.67311 20.7083 8.02888C20.7436 8.38465 20.5259 8.71118 20.0905 9.36424L18.4419 11.8372C17.88 12.68 17.5991 13.1013 17.3749 13.5511C17.2086 13.8845 17.0659 14.2292 16.9476 14.5825C16.7882 15.0591 16.6889 15.5557 16.4902 16.5489L16.2992 17.5038C16.2986 17.5072 16.2982 17.5089 16.298 17.5101C16.1556 18.213 15.3414 18.5419 14.7508 18.1351C14.7497 18.1344 14.7483 18.1334 14.7455 18.1315C14.7322 18.1223 14.7255 18.1177 14.7189 18.1131C11.2692 15.7225 8.27754 12.7308 5.88691 9.28108C5.88233 9.27448 5.87772 9.26782 5.86851 9.25451C5.86655 9.25169 5.86558 9.25028 5.86486 9.24924C5.45815 8.65858 5.78704 7.84444 6.4899 7.70202C6.49113 7.70177 6.49282 7.70144 6.49618 7.70076L7.45114 7.50977C8.44433 7.31113 8.94092 7.21182 9.4175 7.05236C9.77083 6.93415 10.1155 6.79139 10.4489 6.62514C10.8987 6.40089 11.32 6.11998 12.1628 5.55815L14.6358 3.90949Z" stroke="currentColor" stroke-width="2"/><path d="M5 19L9.5 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Note<span>By</span>Note</div>
+    <div class="topbar-right">
+      <span id="whoami" class="whoami"></span>
+      <button id="theme-toggle" class="btn btn-ghost btn-with-icon" title="Сменить тему"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Тема</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- ЛЕВЫЙ САЙДБАР -->
+    <aside class="sidebar">
+      <!-- Экран входа/регистрации (для гостя) -->
+      <section id="auth-box" class="auth-box">
+        <h2>Вход</h2>
+        <form id="auth-form" class="stack">
+          <label>Никнейм
+            <input type="text" id="auth-nickname" autocomplete="username" required>
+          </label>
+          <label id="auth-email-wrap">Email
+            <input type="email" id="auth-email" autocomplete="email">
+          </label>
+          <label>Пароль
+            <input type="password" id="auth-password" autocomplete="current-password" required>
+          </label>
+          <div class="auth-buttons">
+            <button type="submit" id="login-btn" class="btn btn-primary">Войти</button>
+            <button type="button" id="register-btn" class="btn btn-secondary">Регистрация</button>
+          </div>
+          <p id="auth-message" class="message"></p>
+        </form>
+      </section>
+
+      <!-- Рабочее пространство (для вошедшего) -->
+      <section id="workspace" class="workspace hidden">
+        <!-- Папки -->
+        <div class="side-section">
+          <h3>Папки</h3>
+          <ul id="folder-list" class="folder-list"></ul>
+          <div class="inline-add">
+            <input type="text" id="new-folder-name" placeholder="Новая папка" maxlength="100">
+            <button id="new-folder-btn" class="btn btn-small">+</button>
+          </div>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="side-section">
+          <h3>Фильтры</h3>
+          <select id="filter-scope">
+            <option value="">Все</option>
+            <option value="own">Мои</option>
+            <option value="shared">Общие со мной</option>
+          </select>
+          <select id="filter-status">
+            <option value="">Любой статус</option>
+            <option value="private">Приватные</option>
+            <option value="shared">Публичные (shared)</option>
+            <option value="blocked">Заблокированные</option>
+          </select>
+          <select id="filter-tag">
+            <option value="">Любой тег</option>
+          </select>
+          <input type="search" id="filter-q" placeholder="Поиск по заголовку">
+        </div>
+
+        <!-- Заметки -->
+        <div class="side-section grow">
+          <div class="side-head">
+            <h3>Заметки</h3>
+            <button id="new-note-btn" class="btn btn-primary btn-small btn-with-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Новая</button>
+          </div>
+          <ul id="note-list" class="note-list"></ul>
+        </div>
+
+        <!-- Статистика -->
+        <div id="stats" class="stats"></div>
+
+        <button id="logout-btn" class="btn btn-danger logout-btn btn-with-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M15 4h4v16h-4"/><path d="M10 12h9"/><path d="M13 8l4 4-4 4"/></svg>Выйти</button>
+      </section>
+    </aside>
+
+    <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+    <main class="content">
+      <!-- Модераторская панель (видна только модератору) -->
+      <section id="moderator-panel" class="panel hidden">
+        <h2>Панель модератора</h2>
+        <div class="mod-tabs">
+          <button id="mod-tab-notes" class="btn btn-small active">Заметки</button>
+          <button id="mod-tab-users" class="btn btn-small">Пользователи</button>
+        </div>
+        <div id="mod-notes" class="mod-section"></div>
+        <div id="mod-users" class="mod-section hidden"></div>
+      </section>
+
+      <!-- Редактор заметки -->
+      <section id="editor" class="editor hidden">
+        <div class="editor-head">
+          <input type="text" id="note-title" class="note-title-input" placeholder="Заголовок заметки" maxlength="200">
+          <span id="note-status-badge" class="badge"></span>
+        </div>
+        <div id="block-reason" class="block-reason hidden"></div>
+        <textarea id="note-content" class="note-content" placeholder="Текст заметки..."></textarea>
+        <div class="editor-controls">
+          <label class="inline-label">Папка
+            <select id="note-folder"></select>
+          </label>
+          <label class="inline-label">Теги
+            <input type="text" id="note-tags" placeholder="через запятую">
+          </label>
+          <div class="editor-buttons">
+            <button id="save-note-btn" class="btn btn-primary btn-with-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>Сохранить</button>
+            <button id="delete-note-btn" class="btn btn-danger btn-with-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>Удалить</button>
+            <button id="versions-btn" class="btn btn-secondary btn-with-icon"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>История</button>
+            <button id="access-btn" class="btn btn-secondary btn-with-icon"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6a3 3 0 0 1 0 6"/><path d="M18 20a6 6 0 0 0-3-5"/></svg>Доступ</button>
+          </div>
+        </div>
+        <p id="editor-message" class="message"></p>
+      </section>
+
+      <!-- Заглушка, когда ничего не выбрано -->
+      <section id="empty-state" class="empty-state">
+        <p>Выберите заметку слева или создайте новую.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Модалка: история версий -->
+  <div id="versions-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>История изменений</h3>
+        <button class="modal-close" data-close="versions-modal"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div id="versions-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Модалка: совместный доступ -->
+  <div id="access-modal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Совместный доступ</h3>
+        <button class="modal-close" data-close="access-modal"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div id="collaborators-list" class="collaborators-list"></div>
+        <div class="inline-add">
+          <input type="text" id="collab-nickname" placeholder="Никнейм пользователя">
+          <select id="collab-permission">
+            <option value="read">Чтение</option>
+            <option value="edit">Редактирование</option>
+          </select>
+          <button id="add-collab-btn" class="btn btn-primary btn-small">Добавить</button>
+        </div>
+        <button id="make-private-btn" class="btn btn-danger" style="margin-top:12px">Закрыть доступ всем (в private)</button>
+        <p id="access-message" class="message"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тост -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
