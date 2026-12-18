@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="notebynote-er" name="ER - NoteByNote">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- ===== ENTITIES ===== -->
+        <mxCell id="e_users" value="Пользователь&#xa;(users)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="600" y="60" width="140" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_folders" value="Папка&#xa;(folders)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="320" y="240" width="140" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_notes" value="Заметка&#xa;(notes)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="600" y="240" width="140" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_versions" value="Версия заметки&#xa;(note_versions)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="595" y="460" width="150" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_collab" value="Доступ&#xa;(note_collaborators)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="890" y="240" width="170" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_sessions" value="Сессия&#xa;(sessions)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="900" y="60" width="140" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_notetags" value="Привязка тега&#xa;(note_tags)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="890" y="460" width="170" height="50" as="geometry" /></mxCell>
+        <mxCell id="e_tags" value="Тег&#xa;(tags)" style="whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="600" y="650" width="140" height="50" as="geometry" /></mxCell>
+        <!-- ===== RELATIONSHIP DIAMONDS ===== -->
+        <mxCell id="r_owns" value="владеет" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="440" y="125" width="110" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_authored" value="автор" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="615" y="145" width="110" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_contains" value="содержит" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="460" y="237" width="110" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_versions" value="имеет версии" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="615" y="350" width="110" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_edits" value="редактирует" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="400" y="350" width="110" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_access" value="доступ" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="770" y="237" width="100" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_granted" value="выдан" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="830" y="145" width="100" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_sessions" value="имеет сессии" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="800" y="57" width="110" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_tagging" value="помечена" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="770" y="457" width="100" height="56" as="geometry" /></mxCell>
+        <mxCell id="r_hasTag" value="тег" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" vertex="1" parent="1"><mxGeometry x="615" y="647" width="110" height="56" as="geometry" /></mxCell>
+        <!-- ===== EDGES ===== -->
+        <mxCell id="ed_users_owns" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_users" target="r_owns"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_owns_folders" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_owns" target="e_folders"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_users_authored" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_users" target="r_authored"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_authored_notes" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_authored" target="e_notes"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_folders_contains" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_folders" target="r_contains"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_contains_notes" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_contains" target="e_notes"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_notes_versions" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_notes" target="r_versions"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_versions_node" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_versions" target="e_versions"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_users_edits" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_users" target="r_edits"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_edits_versions" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_edits" target="e_versions"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_notes_access" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_notes" target="r_access"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_access_collab" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_access" target="e_collab"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_users_granted" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_users" target="r_granted"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_granted_collab" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_granted" target="e_collab"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_users_sessions" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_users" target="r_sessions"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_sessions_node" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_sessions" target="e_sessions"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_notes_tagging" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_notes" target="r_tagging"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_tagging_notetags" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_tagging" target="e_notetags"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_notetags_hasTag" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="e_notetags" target="r_hasTag"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ed_hasTag_tags" style="endArrow=none;html=1;rounded=0;" edge="1" parent="1" source="r_hasTag" target="e_tags"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- ===== CARDINALITY LABELS (1 / N) ===== -->
+        <mxCell id="c_users_owns" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="630" y="110" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_folders_owns" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="445" y="215" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_users_author" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="640" y="195" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notes_author" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="655" y="212" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_folders_contains" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="405" y="262" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notes_contains" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="560" y="262" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notes_versions" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="655" y="295" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_versions_versions" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="655" y="422" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_users_edits" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="430" y="300" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_versions_edits" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="470" y="422" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notes_access" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="240" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_collab_access" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="872" y="240" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_users_granted" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="780" y="125" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_collab_granted" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="900" y="205" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_users_sessions" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="770" y="75" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_sessions_node" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="900" y="88" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notes_tagging" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="740" y="460" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notetags_tagging" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="872" y="460" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_notetags_hasTag" value="N" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="800" y="500" width="20" height="18" as="geometry" /></mxCell>
+        <mxCell id="c_tags_hasTag" value="1" style="text;html=1;align=center;fontSize=13;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="655" y="628" width="20" height="18" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
