@@ -318,7 +318,10 @@ async function saveNote() {
   if (!title) { setMessage($('editor-message'), 'Введите заголовок', true); return; }
   try {
     if (state.selectedNoteId) {
-      const payload = { title, content, tags };
+      // tags передаём только автору: коллаборатору с правом edit менять теги нельзя (ТЗ),
+      // иначе бэк вернёт 403 и не даст сохранить даже текст.
+      const isAuthor = state.user && state.selectedNote && state.user.id === state.selectedNote.authorId;
+      const payload = isAuthor ? { title, content, tags } : { title, content };
       const updated = await api.updateNote(state.selectedNoteId, payload);
       state.selectedNote = updated;
       setMessage($('editor-message'), 'Сохранено');

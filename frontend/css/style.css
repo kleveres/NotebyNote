@@ -186,8 +186,12 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--a
 .collab-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: .9em; }
 
 /* inline add */
-.inline-add { display: flex; gap: 6px; }
+.inline-add { display: flex; gap: 6px; align-items: center; }
 .inline-add input, .inline-add select { flex: 1; }
+/* В модалке доступа: поле никнейма шире, селект права — по содержимому, не давит input */
+#access-modal .inline-add input { flex: 1 1 auto; min-width: 160px; }
+#access-modal .inline-add .dropdown { flex: 0 0 auto; width: auto; }
+#access-modal .inline-add .dropdown-toggle { min-width: 130px; }
 
 /* toast */
 .toast {
